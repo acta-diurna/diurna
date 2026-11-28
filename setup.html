@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diurna の準備</title>
+<meta name="description" content="自分用の Diurna を作って、スマホや PC で使えるようにするまでの手順（写真つき）">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f6f5fb; --card:#ffffff; --ink:#1d1f27; --sub:#5d6170; --line:#e3e1ee;
+  --accent:#6d4fd6; --accent-ink:#ffffff; --soft:#efeafd; --warn:#fff6e0; --warn-ink:#7a5200; --shadow:0 2px 10px rgba(30,20,80,.07);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d0f13; --card:#171a21; --ink:#eef0f4; --sub:#a3a8b6; --line:#2a2e38;
+  --accent:#9d7bea; --accent-ink:#14121c; --soft:#231d38; --warn:#2e2614; --warn-ink:#f0cf86; --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d0f13; --card:#171a21; --ink:#eef0f4; --sub:#a3a8b6; --line:#2a2e38;
+  --accent:#9d7bea; --accent-ink:#14121c; --soft:#231d38; --warn:#2e2614; --warn-ink:#f0cf86; --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header img{width:48px;height:48px;border-radius:12px}
+h1{font-size:1.5rem;margin:0}
+.lead{color:var(--sub);margin:4px 0 20px}
+.need{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
+.need b{display:block;margin-bottom:2px}
+.need ul{margin:0;padding-left:1.2em}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px}
+nav.toc a{font-size:.85rem;text-decoration:none;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-bottom:18px;box-shadow:var(--shadow)}
+section.step h2{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0 0 10px}
+.no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:.95rem;font-weight:700}
+ol{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+p,li,dd,.tip,.warn{overflow-wrap:anywhere}
+figure{margin:12px 0}
+figure img{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:12px;border:1px solid var(--line)}
+figure img.tall{max-width:300px}
+figcaption{text-align:center;font-size:.85rem;color:var(--sub);margin-top:6px}
+.tip{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0}
+.warn{background:var(--warn);color:var(--warn-ink);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:10px 0}
+.k{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 6px;font-size:.92em;white-space:nowrap}
+.mock{max-width:420px;margin:12px auto;border:1px solid var(--line);border-radius:12px;background:#fff;color:#222;padding:18px 20px;font-family:sans-serif;font-size:.92rem;line-height:1.7}
+.mock h3{margin:0 0 6px;font-size:1.15rem}
+.mock .btn{display:inline-block;background:#6d4fd6;color:#fff;padding:9px 18px;border-radius:24px;font-weight:700;margin:6px 0}
+.mock .s{color:#666;font-size:.85rem}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+dl.faq dt{font-weight:700;margin-top:12px}
+dl.faq dd{margin:2px 0 0 0;color:var(--sub)}
+a{color:var(--accent)}
+footer{color:var(--sub);font-size:.85rem;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icon-192.png" alt=""><h1>Diurna の準備</h1></header>
+<p class="lead">自分用の Diurna を作って、スマホや PC で使えるようにするまでの手順です。5分ほどでできます。</p>
+
+<div class="need"><b>用意するもの</b>
+<ul>
+<li>Google アカウント（Gmail のアカウント）</li>
+<li>Diurna を渡してくれた人から届いた「コピー用のリンク」</li>
+<li>できれば PC。スマホでもできますが、途中の画面が小さくなります</li>
+</ul></div>
+
+<nav class="toc">
+<a href="#s1">1 コピー</a><a href="#s2">2 プログラムを開く</a><a href="#s3">3 公開</a><a href="#s4">4 許可</a><a href="#s5">5 つなぐ</a><a href="#s6">6 はじめての設定</a><a href="#s7">7 ホーム画面に</a><a href="#faq">困ったとき</a>
+</nav>
+
+<section class="step" id="s1">
+<h2><span class="no">1</span>スプレッドシートをコピーする</h2>
+<ol>
+<li>届いた「コピー用のリンク」を開く</li>
+<li>Google にログインして、<span class="k">コピーを作成</span> を押す</li>
+</ol>
+<p>自分の Google ドライブに「コピー 〜 Diurna」というスプレッドシートができます。中にあなた用の Diurna のプログラムが入っています。</p>
+<div class="tip">iPhone の Safari で「コピーを作成」が出ないときは、アドレス欄の左の <span class="k">ぁあ</span> →「デスクトップ用Webサイトを表示」を押してから、もう一度リンクを開いてください。LINE の中で開いたときは、右下のメニューから「Safari で開く」を選びます。</div>
+</section>
+
+<section class="step" id="s2">
+<h2><span class="no">2</span>プログラムの画面を開く</h2>
+<p>スプレッドシートを開くと、準備の手順が書いてあります（中には何も入れなくて大丈夫です）。</p>
+<figure><img src="setup/s1-sheet.jpg" alt="準備の手順が書かれたスプレッドシート" loading="lazy"></figure>
+<p>上のメニューの <span class="k">拡張機能</span> → <span class="k">Apps Script</span> を押します。</p>
+<figure><img src="setup/s2-menu.jpg" alt="拡張機能のメニューの Apps Script" loading="lazy"><figcaption>新しいタブでプログラムの画面が開きます</figcaption></figure>
+</section>
+
+<section class="step" id="s3">
+<h2><span class="no">3</span>公開する（デプロイ）</h2>
+<ol>
+<li>右上の青い <span class="k">デプロイ</span> → <span class="k">新しいデプロイ</span> を押す</li>
+</ol>
+<figure><img src="setup/s3-deploy.jpg" alt="デプロイのメニュー" loading="lazy"></figure>
+<ol start="2">
+<li>「種類の選択」の横の歯車 ⚙ → <span class="k">ウェブアプリ</span> を選ぶ</li>
+<li>「次のユーザーとして実行：自分」「アクセスできるユーザー：全員」になっていることを確かめて、<span class="k">デプロイ</span> を押す</li>
+</ol>
+<div class="tip">「アクセスできるユーザー：全員」でも、合言葉を知らない人は中を見られません。合言葉はあとで自動で作られます。</div>
+</section>
+
+<section class="step" id="s4">
+<h2><span class="no">4</span>許可する</h2>
+<p>はじめての公開では <span class="k">アクセスを承認</span> を押し、自分のアカウントを選びます。すると次の画面が出ます。</p>
+<figure><img src="setup/s4-warn.jpg" alt="Google hasn't verified this app の画面" loading="lazy"><figcaption>日本語だと「このアプリは Google で確認されていません」</figcaption></figure>
+<ol>
+<li>左下の <span class="k">Advanced</span>（詳細）を押す</li>
+<li>下に出る <span class="k">Go to Diurna (unsafe)</span>（Diurna（安全ではないページ）に移動）を押す</li>
+</ol>
+<div class="tip">自分で作ったプログラムを初めて動かすときに、いつも出る画面です。作ったのはあなた自身（コピーした人）なので、続けて大丈夫です。</div>
+<p>次の画面で、Diurna に許可することを選びます。</p>
+<figure><img src="setup/s5-allow.jpg" class="tall" alt="Diurna wants access to your Google Account の画面" loading="lazy"></figure>
+<ol start="3">
+<li><span class="k">Select all</span>（すべて選択）にチェックを入れる</li>
+<li>いちばん下の <span class="k">Continue</span>（続行）を押す</li>
+</ol>
+<details><summary>それぞれの許可は何に使うの？</summary>
+<ul>
+<li>スプレッドシート：このシートに準備の手順を書くため</li>
+<li>外部サービスへの接続：ニュース・天気・電車の情報を読みに行くため</li>
+<li>メールの送信：朝のまとめなどのお知らせを、自分あてに送るため</li>
+<li>いないときに動く：記事の先読みと、お知らせの確認のため</li>
+</ul>
+<p>許可するのは自分のコピーにだけで、使うのも自分だけです。あとから Google アカウントの設定で取り消せます。</p>
+</details>
+</section>
+
+<section class="step" id="s5">
+<h2><span class="no">5</span>Diurna につなぐ</h2>
+<p>公開が終わると「デプロイを更新しました」と出ます。</p>
+<figure><img src="setup/s6-done.jpg" alt="デプロイを更新しましたの画面" loading="lazy"><figcaption>ぼかしてある所に、あなた用のアドレスが出ます</figcaption></figure>
+<ol>
+<li>「ウェブアプリ」の URL（https://script.google.com/macros/s/…/exec）を押して開く</li>
+<li>次の画面の <span class="k">Diurna を開いてつなぐ</span> を押す</li>
+</ol>
+<div class="mock">
+<h3>Diurna の準備ができました</h3>
+<div>あと1歩です。下のボタンを押すと Diurna が開いて、この Diurna に自動でつながります。</div>
+<div class="btn">Diurna を開いてつなぐ</div>
+<div class="s">iPhone は、開いた Diurna を Safari の共有ボタン →「ホーム画面に追加」で、アプリのように使えます。</div>
+</div>
+<p>Diurna が開いて、自動でつながります。「ようこそ」の画面が出たら成功です。</p>
+
+<details><summary>うまく開かないとき（アドレスを貼ってつなぐ）</summary>
+<ol>
+<li>URL の下の <span class="k">コピー</span> を押す（上の「デプロイ ID」のコピーではありません）。あとで探すときは <span class="k">デプロイ</span> → <span class="k">デプロイを管理</span> に出ています</li>
+<li><a href="./">https://acta-diurna.github.io/diurna/</a> を開く</li>
+<li>下の <span class="k">▶ はじめての人：自分の Diurna をつなぐ</span> を押す</li>
+</ol>
+<figure><img src="setup/s7-key.jpg" class="tall" alt="合言葉の画面" loading="lazy"></figure>
+<ol start="4">
+<li>出てきた欄を長押しして「ペースト」し、アドレスが入ったのを見てから <span class="k">つなぐ</span> を押す</li>
+</ol>
+<figure><img src="setup/s8-connect.jpg" class="tall" alt="アドレスを貼る欄とつなぐボタン" loading="lazy"><figcaption>はじめは20秒ほどかかることがあります</figcaption></figure>
+</details>
+<div class="warn">上の「合言葉」の欄は、すでに Diurna を使っている人が別の端末で開くためのものです。はじめての人は使いません。</div>
+</section>
+
+<section class="step" id="s6">
+<h2><span class="no">6</span>はじめての設定</h2>
+<p>4つの質問に答えるだけです。どれも飛ばせて、あとから ⚙（右上の歯車）でいつでも変えられます。</p>
+<p><b>住んでいる場所</b>：天気・警報・地震と「地元」のニュースに使います。3か所まで。</p>
+<figure><img src="setup/s9-place.jpg" class="tall" alt="住んでいる場所の画面" loading="lazy"></figure>
+<p><b>読みたいジャンル</b>：選んだものがタブになります。</p>
+<figure><img src="setup/s10-genre.jpg" class="tall" alt="読みたいジャンルの画面" loading="lazy"></figure>
+<p><b>よく使う路線</b>：遅れや運転見合わせを上に出します。使わなければ「使わない」。</p>
+<figure><img src="setup/s11-line.jpg" class="tall" alt="よく使う路線の画面" loading="lazy"></figure>
+<p><b>お知らせ</b>：朝のまとめや、雨・警報をメールで受け取れます。メールは自分の Gmail に届きます。</p>
+<figure><img src="setup/s12-notify.jpg" class="tall" alt="お知らせの画面" loading="lazy"></figure>
+<p>「できあがり」が出たら <span class="k">Diurna を始める</span> を押してください。</p>
+<figure><img src="setup/s13-ok.jpg" class="tall" alt="できあがりの画面" loading="lazy"></figure>
+</section>
+
+<section class="step" id="s7">
+<h2><span class="no">7</span>ホーム画面に置く</h2>
+<ul>
+<li><b>iPhone・iPad</b>：Safari で Diurna を開き、共有ボタン（□に↑）→ <span class="k">ホーム画面に追加</span></li>
+<li><b>PC（Chrome・Edge）</b>：アドレス欄の右のインストールのマークを押す</li>
+</ul>
+<p>ホーム画面に置いた Diurna なら、⚙ の「お知らせ」でスマホへの通知（プッシュ通知）も ON にできます。</p>
+<p>ほかの端末でも使うときは、⚙ の「Diurna（アプリ版）と合言葉」の <span class="k">ほかの端末用のリンクをコピー</span> を押し、そのリンクを LINE やメモで送って開いてください。</p>
+</section>
+
+<section class="step" id="faq">
+<h2><span class="no">?</span>困ったとき</h2>
+<dl class="faq">
+<dt>「つなぐ」で「アドレスの形が違います」と出る</dt>
+<dd>貼ったのが「ウェブアプリ」の URL（最後が /exec）か確かめてください。最後が /dev のものはテスト用で使えません。</dd>
+<dt>「この Diurna にはもう合言葉があります」と出る</dt>
+<dd>一度つないだ Diurna です。最初につないだ端末で ⚙ →「ほかの端末用のリンクをコピー」を使ってください。</dd>
+<dt>許可の画面で「Select all」を押さずに進んでしまった</dt>
+<dd>プログラムの画面の上の「▷ 実行」を押すと、また許可の画面が出ます。今度は「Select all」にチェックを入れてください。</dd>
+<dt>やめたいとき</dt>
+<dd>Google ドライブで「コピー 〜 Diurna」を削除すれば、プログラムもお知らせも止まります。</dd>
+</dl>
+</section>
+
+<footer>Diurna — 毎日のニュースを、ジャンルごとに。</footer>
+</div>
+</body>
+</html>
